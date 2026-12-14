@@ -1,0 +1,16 @@
+name: Architecture Atlas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arch:
+    uses: bokralabs/arch-actions/.github/workflows/publish-arch.yml@v1
+    secrets:
+      ARCH_URL: ${{ secrets.ARCH_URL }}
+      ARCH_PUBLISH_TOKEN: ${{ secrets.ARCH_PUBLISH_TOKEN }}
